@@ -49,15 +49,16 @@ Pure and Residual are the underlying experts. SDRL-NN selects between them with 
 
 ## Physical-robot recordings
 
-The three remaining recordings show Pure, Residual and SDRL-NN controllers. Their filenames identify the controller; the seed is unverified. The putative SDRL-Rule recording was withdrawn because its bytes match the previously labelled illustrative SDRL recording and its provenance does not establish an independent rule trial.
+Four recordings are available under the supplied labels Pure, Residual, SDRL-NN and SDRL-Rule. The labels below follow the filenames; the seed and controller identity have not been independently verified. Outcomes follow the original source labels.
 
-| Recorded controller | Seed | Outcome | Video |
+| Recording label | Seed | Outcome | Video |
 |---|---|---|---|
 | Pure | Unverified | Failure | [Watch video](videos/real_robot/real_robot_1v2_seed17_pure.mp4) |
 | Residual | Unverified | Failure | [Watch video](videos/real_robot/real_robot_1v2_seed17_residual.mp4) |
 | SDRL-NN | Unverified | Success | [Watch video](videos/real_robot/real_robot_1v2_seed17_sdrl_nn.mp4) |
+| SDRL-Rule | Unverified | Success | [Watch video](videos/real_robot/real_robot_1v2_seed17_sdrl_rule.mp4) |
 
-These are selected recordings, not a same-seed paired experiment. The visible `CPS RL` telemetry is not evidence that a clip ran the frozen SDRL-Rule; the withdrawn file matched the bytes of the earlier illustrative SDRL recording.
+These are selected recordings, not a verified same-seed paired experiment. The SDRL-Rule-labelled file is available again; its bytes match the previously labelled illustrative SDRL recording, so its filename alone does not establish an independent rule-controller trial.
 
 ## Playback
 
