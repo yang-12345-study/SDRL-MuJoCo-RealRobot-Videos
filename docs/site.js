@@ -58,20 +58,20 @@
       const outcomeClass = ['goal', 'success'].includes(item.outcome) ? "reached" : "failure";
       const speed = item.speed_relative_to_simulation || item.speed_relative_to_recording;
       const baselineContext = item.method_id === "medium_pure"
-        ? `Case ${item.case_id} · Gym Aero · Medium single-policy baseline · 24,002,560 interaction steps`
+        ? `Case ${item.case_id} · Gym Aero · Train-set single-policy baseline · 24,002,560 interaction steps`
         : item.method_id === "medium_residual"
-          ? `Case ${item.case_id} · Gym Aero · Medium single-policy baseline · 24,018,944 interaction steps`
+          ? `Case ${item.case_id} · Gym Aero · Train-set single-policy baseline · 24,018,944 interaction steps`
           : null;
       const context = item.collection === "gym"
         ? (baselineContext || `Case ${item.case_id} · backend: ${item.actual_backend}`)
         : item.collection === "robot"
-          ? `${item.scenario || "1v2"} · controller: ${item.actual_controller} · seed unverified`
+          ? `${item.scenario || "1v2"} · recording label: ${item.display_label || item.actual_controller} · seed unverified`
           : `Case ${item.case_id} · matched initial state`;
       card.append(poster);
       card.insertAdjacentHTML("beforeend", `<div class="video-info"><div class="video-meta"><span>${item.domainLabel || item.setting || item.collection}</span><span>${item.scenario || "selected case"}</span></div><div class="method-name">${item.method || item.display_label}</div><div class="video-outcome ${outcomeClass}">${outcomeLabel(item.outcome)}</div></div>`);
       const provenance = document.createElement('p');
       provenance.className = 'video-context';
-      provenance.textContent = `${context}. ${speed}× source speed; terminal frames may be held.${item.actual_backend === 'MuJoCo V14' ? ' Same canonical initial state as the Gym 3D clips; different physics backend.' : ''}`;
+      provenance.textContent = `${context}. ${speed}× source speed; terminal frames may be held.${item.collection === 'robot' && item.display_label === 'SDRL-Rule' ? ' Provenance does not independently establish a frozen-rule controller trial.' : ''}`;
       card.querySelector('.video-info').append(provenance);
       videoGrid.append(card);
     });

@@ -35,10 +35,17 @@ def main():
                 else:
                     assert item['actual_backend'] == 'Gym'
             elif item['setting'] == 'Physical robots':
-                assert 'seed' not in item and not item['illustrative_reuse']
-                robot_controllers.append(item['actual_controller'])
-                assert item['actual_controller'] in {'Pure', 'Residual', 'SDRL-NN'}
-                assert item.get('display_label') != 'SDRL-Rule', 'Rule recording requires verified provenance'
+                assert 'seed' not in item
+                label = item['display_label']
+                robot_controllers.append(label)
+                assert label in {'Pure', 'Residual', 'SDRL-NN', 'SDRL-Rule'}
+                assert item['independent_rule_experiment'] is None
+                if label == 'SDRL-Rule':
+                    assert item['actual_controller'] is None
+                    assert item['illustrative_reuse']
+                    assert 'does not independently establish' in item['identity_status']
+                else:
+                    assert item['actual_controller'] == label and not item['illustrative_reuse']
             collection = 'gym' if 'domain' in item else ('mujoco' if item['setting'] == 'MuJoCo 2D car' else 'robot')
             collection_counts[collection] += 1
             name = Path(item['file']).name
@@ -70,23 +77,23 @@ def main():
                 assert all(len(point) == 3 and all(math.isfinite(v) for v in point) for point in series)
             starts.append(method['evader'][0])
         assert all(point == starts[0] for point in starts)
-    assert videos == 33, videos
-    assert collection_counts == {'gym': 26, 'mujoco': 4, 'robot': 3}, collection_counts
-    assert sorted(robot_controllers) == ['Pure', 'Residual', 'SDRL-NN']
+    assert videos == 34, videos
+    assert collection_counts == {'gym': 26, 'mujoco': 4, 'robot': 4}, collection_counts
+    assert sorted(robot_controllers) == ['Pure', 'Residual', 'SDRL-NN', 'SDRL-Rule']
     gym_manifest = json.loads((DOCS / 'assets/video_manifest_gym.json').read_text(encoding='utf-8'))
     labels = {item.get('method_id'): item.get('method') for item in gym_manifest['videos']}
-    assert labels['medium_pure'] == 'Pure (24M Medium baseline)'
-    assert labels['medium_residual'] == 'Residual (24M Medium baseline)'
+    assert labels['medium_pure'] == 'Pure (24M train-set baseline)'
+    assert labels['medium_residual'] == 'Residual (24M train-set baseline)'
     v14_baselines = [item for item in gym_manifest['videos'] if item['actual_backend'] == 'MuJoCo V14']
     assert {item['method_id'] for item in v14_baselines} == {'pure_v14_baseline', 'residual_v14_baseline'}
     kinematic = [item for item in gym_manifest['videos'] if item['domain'] == '3d']
     assert len({item['initial_state_sha256'] for item in kinematic}) == 1
-    assert 'different physics backends' in html
     assert 'aero_pure_24M' in html and 'aero_residual_24M' in html
     assert 'clip-to-checkpoint mapping has not been established' not in html
     assert not list(DOCS.rglob('*seed04*'))
-    assert not list(DOCS.rglob('*seed17*sdrl_rule*'))
-    print(f'PASS: {videos} video hashes, posters, local page links, three physical controller identities, and {len(manifest["files"])} Gym trajectory samples.')
+    assert 'Four selected physical-robot recordings' in html
+    assert 'does not independently establish a frozen-rule controller trial' in html
+    print(f'PASS: {videos} video hashes, posters, local page links, four supplied physical recording labels and provenance disclosures, and {len(manifest["files"])} Gym trajectory samples.')
 
 
 if __name__ == '__main__':

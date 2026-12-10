@@ -4,20 +4,20 @@
 
 **[Watch the videos on the project website](https://yang-12345-study.github.io/SDRL-MuJoCo-RealRobot-Videos/#videos)**
 
-Seven supplementary videos of 1v2 reach-avoid encounters: four in a MuJoCo 2D car simulation and three selected physical-robot recordings. A green evader tries to reach the goal while avoiding two blue pursuers. The MuJoCo 2D setting shows four controllers: the two frozen experts (Pure RL, Residual RL) and the two SDRL selectors that switch between them (SDRL-NN, a neural selector; SDRL-Rule, a frozen extracted rule).
+Eight supplementary videos of 1v2 reach-avoid encounters: four in a MuJoCo 2D car simulation and four selected physical-robot recordings. A green evader tries to reach the goal while avoiding two blue pursuers. The MuJoCo 2D setting shows four controllers: the two frozen experts (Pure RL, Residual RL) and the two SDRL selectors that switch between them (SDRL-NN, a neural selector; SDRL-Rule, a frozen extracted rule).
 
 ## What is in this repository
 
 | Path | Content |
 |---|---|
 | `videos/mujoco_2d/` | Four MuJoCo 2D simulation clips, D8 case 009, one per controller |
-| `videos/real_robot/` | Three selected physical-robot recordings; controller labels retained, seed unverified |
+| `videos/real_robot/` | Four selected physical-robot recordings; controller labels retained, seed unverified |
 | `previews/` | One thumbnail per clip |
 | [`docs/robot_implementation.md`](docs/robot_implementation.md) | Robot implementation: platform and sensors, observation construction (29 / 41 / 67 / 201 values), ROS 2 topics and frame conventions, decision schedules, state management, chassis adaptation and safety gating |
 | `manifest.json` | Per clip: recorded controller, outcome, initial condition, duration, speed, file size, SHA-256 |
 | `SHA256SUMS` | Checksums of all videos and previews |
 
-The controllers in the videos are the MuJoCo 2D models. Their parameters, training settings and the
+The simulation videos use the MuJoCo 2D models; physical-recording labels are described below. Their parameters, training settings and the
 frozen rule are published in [SDRL-1v2-MuJoCo](https://github.com/yang-12345-study/SDRL-1v2-MuJoCo):
 `weights/mujoco_planar_d8/` (experts and SDRL-NN), `llm_rules/frozen_rules/` (SDRL-Rule, tag
 `v2d8_r0_k0`) and `docs/paper_parameters.md` (scene and training settings).
@@ -51,7 +51,7 @@ Pure and Residual are the underlying experts. SDRL-NN selects between them with 
 
 ## Physical-robot recordings
 
-Four recordings are available under the supplied labels Pure, Residual, SDRL-NN and SDRL-Rule. The labels below follow the filenames. Outcomes follow the original source labels.
+Four selected physical-robot recordings are provided under the supplied labels Pure, Residual, SDRL-NN and SDRL-Rule. Seeds are unverified. The SDRL-Rule-labelled recording's provenance does not independently establish a frozen-rule controller trial. Outcomes follow the original source labels.
 
 | Recording label | Seed | Outcome | Video |
 |---|---|---|---|
@@ -79,7 +79,7 @@ This repository contains demonstrations and their metadata; the linked code repo
 
 ## Physical platform
 
-The physical platform is three Yahboom robots with four-wheel omnidirectional Mecanum chassis, one evader and two pursuers, each with an NVIDIA Jetson Orin Nano and ROS 2 body-velocity commands at 20 Hz, running the same controllers as in simulation. Sensors, observation construction, ROS interfaces, decision schedules and command gating are described in [docs/robot_implementation.md](docs/robot_implementation.md). The remaining robot panels are selected recordings; the outcome of one initial condition is not evidence about any method's overall rate.
+The physical platform is three Yahboom robots with four-wheel omnidirectional Mecanum chassis, one evader and two pursuers, each with an NVIDIA Jetson Orin Nano and ROS 2 body-velocity commands at 20 Hz, running the same controllers as in simulation. Sensors, observation construction, ROS interfaces, decision schedules and command gating are described in [docs/robot_implementation.md](docs/robot_implementation.md). The four robot panels are selected recordings; the outcome of one initial condition is not evidence about any method's overall rate.
 
 ## Related material
 

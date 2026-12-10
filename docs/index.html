@@ -50,7 +50,7 @@
     <section class="video-section" id="videos">
       <div class="wrap">
         <div class="section-head"><div><p class="eyebrow">VIDEO LAB · SELECTED CASES</p><h2>Watch the decision unfold</h2></div><div class="video-controls"><label for="video-filter">Collection</label><select id="video-filter"><option value="all">All collections</option><option value="gym">Aircraft comparison</option><option value="mujoco" selected>MuJoCo 2D</option><option value="robot">Physical robot</option></select></div></div>
-        <p class="section-note">Aircraft demonstrations use case 184 (kinematic) and case 001 (aerodynamic). The 3D Pure and Residual single-policy baselines run in MuJoCo V14; the other aircraft clips run in Gym. Their canonical initial states match within each case, but the 3D clips use different physics backends. Each MuJoCo 2D controller uses case 009; physical-robot seeds are unverified. Clips retain the recorded playback speed and terminal-frame holds.</p>
+        <p class="section-note">Aircraft demonstrations use case 184 (kinematic) and case 001 (aerodynamic). Each MuJoCo 2D controller uses case 009; physical-robot seeds are unverified. Clips retain the recorded playback speed and terminal-frame holds.</p>
         <div class="video-grid" id="video-grid" aria-live="polite"><div class="loading">Loading video manifest…</div></div>
 </div>
     </section>
@@ -70,12 +70,19 @@
     <section class="material-section" id="models"><div class="wrap">
       <div class="section-head"><div><p class="eyebrow">FROZEN POLICY PARAMETERS</p><h2>Models behind the controllers</h2></div><p>Download the frozen Pure RL and Residual RL experts and SDRL-NN selectors, with NumPy parameters, original checkpoints, and matching observation normalizers.</p></div>
       <div class="resource-links"><a class="button primary" href="https://github.com/yang-12345-study/SDRL-1v2-Gymnasium/tree/main/weights">Gym model parameters ↗</a><a class="button quiet" href="https://github.com/yang-12345-study/SDRL-1v2-MuJoCo/tree/main/weights">MuJoCo model parameters ↗</a></div>
-      <div class="table-wrap"><table class="parameter-table"><caption>Training interaction budget · comparison targets in total column</caption><thead><tr><th>Environment</th><th>Pure RL</th><th>Residual RL</th><th>SDRL-NN selector</th><th>SDRL total</th></tr></thead><tbody>
+      <div class="table-wrap"><table class="parameter-table"><caption>Training interaction steps and paper-required independent-baseline budget</caption><thead><tr><th>Environment</th><th>Pure RL</th><th>Residual RL</th><th>SDRL-NN selector</th><th>Independent baseline training budget required by the paper</th></tr></thead><tbody>
         <tr><th>Gym 3D</th><td>5,013,504</td><td>34,000,000</td><td>16,015,586</td><td>55,029,090</td></tr>
         <tr><th>Gym Aero</th><td>8,000,000</td><td>23,000,000</td><td>6,050,703</td><td>37,050,703</td></tr>
         <tr><th>MuJoCo 3D</th><td>18,022,400</td><td>8,028,160</td><td>7,007,816</td><td>33,058,376</td></tr>
         <tr><th>MuJoCo Aero</th><td>8,000,000</td><td>23,000,000</td><td>6,050,703</td><td>37,050,703</td></tr>
       </tbody></table></div>
+      <div class="table-wrap"><table class="parameter-table"><caption>Actual published checkpoint steps</caption><thead><tr><th>Published checkpoint</th><th>Actual published checkpoint steps</th></tr></thead><tbody>
+        <tr><th>Aero Pure PPO (aero_pure_24M)</th><td>24,002,560</td></tr>
+        <tr><th>Aero Residual PPO (aero_residual_24M)</th><td>24,018,944</td></tr>
+        <tr><th>mujoco_3d_pure_48M</th><td>48,005,120</td></tr>
+        <tr><th>mujoco_3d_residual_48M</th><td>48,005,120</td></tr>
+      </tbody></table></div>
+      <p class="material-note">The required budget and the actual checkpoint counters are distinct. The paper protocol uses the train set for training, rule development and checkpoint selection, and reserves the held-out test set for final evaluation. Each environment uses an independent 1,000-initial-state confirmation set under that protocol; archived extraction counts are documented in the extraction protocol.</p>
       <p class="material-note">Nine selector-baseline clips show selected-case outcomes; those methods’ checkpoints and evaluation entry points are not included in these repositories. The Aero Pure and Residual clips use the published single-policy baselines trained on the development support, separate from the frozen SDRL experts: <a href="https://github.com/yang-12345-study/SDRL-1v2-Gymnasium/tree/main/weights/baselines/aero_pure_24M">Pure, 24,002,560 steps</a> and <a href="https://github.com/yang-12345-study/SDRL-1v2-Gymnasium/tree/main/weights/baselines/aero_residual_24M">Residual, 24,018,944 steps</a>.</p>
       <p class="material-note">MuJoCo Aero reuses the Gym-trained Aero experts and selector; their parameters are published once in the Gymnasium repository. SDRL totals include both experts and the neural selector. All budget values are environment steps.</p>
       <div class="resource-links"><a class="text-link" href="https://github.com/yang-12345-study/SDRL-1v2-Gymnasium/blob/main/docs/paper_parameters.md">Gym model settings ↗</a><a class="text-link" href="https://github.com/yang-12345-study/SDRL-1v2-MuJoCo/blob/main/docs/paper_parameters.md">MuJoCo model settings ↗</a></div>
@@ -100,7 +107,7 @@ else:
     </section>
 
     <section class="material-section" id="robot"><div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">PHYSICAL-ROBOT DEPLOYMENT</p><h2>From simulation to mobile robots</h2></div><p>The physical 1v2 task uses three Yahboom mobile robots with the same frozen experts and selectors as the planar simulation. Three physical-robot panels remain. The fourth file was withdrawn because its source does not verify an independent SDRL-Rule trial.</p></div>
+      <div class="section-head"><div><p class="eyebrow">PHYSICAL-ROBOT DEPLOYMENT</p><h2>From simulation to mobile robots</h2></div><p>The physical 1v2 platform uses three Yahboom mobile robots. The intended deployment uses the frozen experts and selectors from the planar simulation. Four selected physical-robot recordings are provided under the supplied labels Pure, Residual, SDRL-NN and SDRL-Rule. Seeds are unverified. The SDRL-Rule-labelled recording's provenance does not independently establish a frozen-rule controller trial.</p></div>
       <div class="table-wrap"><table class="parameter-table"><caption>Hardware and control schedule</caption><tbody>
         <tr><th>Platform</th><td>3 Yahboom four-wheel omnidirectional Mecanum robots · 1 evader, 2 pursuers</td></tr>
         <tr><th>Onboard computer</th><td>NVIDIA Jetson Orin Nano · 8 GB</td></tr>

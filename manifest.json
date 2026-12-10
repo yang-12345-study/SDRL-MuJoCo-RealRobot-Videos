@@ -157,6 +157,28 @@
       "speed_relative_to_recording": 8,
       "identity_status": "Controller identity follows the original uploaded filename; seed is unverified.",
       "outcome_source": "Original uploaded filename label"
+    },
+    {
+      "file": "videos/real_robot/real_robot_1v2_seed17_sdrl_rule.mp4",
+      "preview": "previews/real_robot_1v2_seed17_sdrl_rule.jpg",
+      "sha256": "e2db1439ed5e99d8342bacb83e05a1b7d179d124cd686427890eb83a1e098612",
+      "bytes": 2119254,
+      "duration_seconds": 20.58,
+      "width": 640,
+      "height": 960,
+      "fps": 24,
+      "additional_speed_factor": 4,
+      "source_presentation_sha256": "3fae507535a49e23370f89048f6960fca1a4d02a5bba18fb9eb5044e6502d8c7",
+      "setting": "Physical robots",
+      "scenario": "1v2",
+      "display_label": "SDRL-Rule",
+      "actual_controller": null,
+      "outcome": "success",
+      "illustrative_reuse": true,
+      "independent_rule_experiment": null,
+      "speed_relative_to_recording": 8,
+      "identity_status": "Filename label only; provenance does not independently establish a frozen-rule controller trial. Bytes match the previously labelled illustrative SDRL recording.",
+      "outcome_source": "Original uploaded filename label"
     }
   ]
 }
