@@ -49,7 +49,7 @@ Pure and Residual are the underlying experts. SDRL-NN selects between them with 
 
 ## Physical-robot recordings
 
-Four recordings are available under the supplied labels Pure, Residual, SDRL-NN and SDRL-Rule. The labels below follow the filenames; the seed and controller identity have not been independently verified. Outcomes follow the original source labels.
+Four recordings are available under the supplied labels Pure, Residual, SDRL-NN and SDRL-Rule. The labels below follow the filenames. Outcomes follow the original source labels.
 
 | Recording label | Seed | Outcome | Video |
 |---|---|---|---|
