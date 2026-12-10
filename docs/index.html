@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Reviewer companion for SDRL pursuit-evasion environments, selected video demonstrations, and trajectory inspection.">
+  <title>SDRL | Pursuit–Evasion Lab</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">S</span><span>SDRL <small>RESEARCH COMPANION</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#environments">Environments</a><a href="#videos">Video lab</a><a href="#trajectories">Trajectories</a><a href="#models">Models</a><a href="#rules">LLM rules</a><a href="#robot">Robot</a>
+    </nav>
+    <a class="top-link" href="https://github.com/yang-12345-study/SDRL-MuJoCo-RealRobot-Videos">GitHub ↗</a>
+  </header>
+  <div class="repository-nav wrap" aria-label="Code and media repositories"><span>REPOSITORIES</span><a href="https://github.com/yang-12345-study/SDRL-1v2-Gymnasium">Gymnasium ↗</a><a href="https://github.com/yang-12345-study/SDRL-1v2-MuJoCo">MuJoCo ↗</a><a href="https://github.com/yang-12345-study/SDRL-MuJoCo-RealRobot-Videos">Videos ↗</a></div>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> 1v2 REACH–AVOID · REVIEWER MATERIAL</p>
+        <h1>Switching between<br><em>complementary experts.</em></h1>
+        <p class="lede">Explore the SDRL code releases, inspect selected encounters, and load trajectory logs for interactive review. SDRL-NN and SDRL-Rule select between frozen low-level experts as the pursuit evolves.</p>
+        <div class="hero-actions"><a class="button primary" href="#videos">Explore demonstrations <span>↓</span></a><a class="button quiet" href="#models">Explore model parameters</a></div>
+        <div class="hero-meta"><span><b>3</b> code & media repositories</span><span><b>2</b> simulation families</span><span><b>1v2</b> pursuit–evasion</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Schematic of a pursuer and evader interaction">
+        <div class="radar-grid"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="agent pursuer p1"><span></span></div><div class="agent pursuer p2"><span></span></div><div class="agent evader"><span></span></div>
+        <div class="goal"><span>GOAL</span></div><div class="vector v1"></div><div class="vector v2"></div><div class="vector v3"></div>
+        <div class="visual-tag tag-a">PURSUER 01</div><div class="visual-tag tag-b">PURSUER 02</div><div class="visual-tag tag-c">EVADER · SDRL</div>
+        <div class="visual-caption">Conceptual view · not an experimental trajectory</div>
+      </div>
+    </section>
+
+    <section class="wrap repo-strip" id="environments">
+      <div class="section-head"><div><p class="eyebrow">START HERE</p><h2>Three releases, three roles</h2></div><p>Download the frozen model parameters, inspect the LLM-extracted rules and extraction records, and browse the simulation and robot demonstrations.</p></div>
+      <div class="repo-grid">
+        <a class="repo-card" href="https://github.com/yang-12345-study/SDRL-1v2-Gymnasium"><span class="repo-index">01 / ENVIRONMENT & TRAINING</span><h3>Gymnasium</h3><p>3D kinematic and Aero environments, PPO experts, and frozen-expert SDRL training.</p><span class="repo-foot">Python · Gymnasium <b>↗</b></span></a>
+        <a class="repo-card" href="https://github.com/yang-12345-study/SDRL-1v2-MuJoCo"><span class="repo-index">02 / PHYSICS & RULES</span><h3>MuJoCo</h3><p>MuJoCo environments, model parameters, and LLM-extracted rules with the full extraction process.</p><span class="repo-foot">Python · MuJoCo <b>↗</b></span></a>
+        <a class="repo-card" href="https://github.com/yang-12345-study/SDRL-MuJoCo-RealRobot-Videos"><span class="repo-index">03 / DEMONSTRATIONS</span><h3>Videos & robot panels</h3><p>Selected simulation encounters, physical-robot panels, checksums, and provenance.</p><span class="repo-foot">MP4 · SHA-256 manifest <b>↗</b></span></a>
+      </div>
+</section>
+
+    <section class="video-section" id="videos">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">VIDEO LAB · SELECTED CASES</p><h2>Watch the decision unfold</h2></div><div class="video-controls"><label for="video-filter">Collection</label><select id="video-filter"><option value="all">All collections</option><option value="gym">Aircraft comparison</option><option value="mujoco" selected>MuJoCo 2D</option><option value="robot">Physical robot</option></select></div></div>
+        <p class="section-note">Gym aircraft demonstrations use case 184 (kinematic) and case 001 (aerodynamic). Each MuJoCo 2D controller uses case 009; physical-robot seeds are unverified. Clips retain the recorded playback speed and terminal-frame holds.</p>
+        <div class="video-grid" id="video-grid" aria-live="polite"><div class="loading">Loading video manifest…</div></div>
+</div>
+    </section>
+
+    <section class="wrap trajectory-section" id="trajectories">
+      <div class="section-head"><div><p class="eyebrow">TRAJECTORY INSPECTOR</p><h2>Bring the paths into view</h2></div><p>Replay Gym trajectories for case 330: SDRL-NN and SDRL-Rule in the kinematic environment, and four controllers in the aerodynamic environment. These samples are separate from the selected video cases.</p></div>
+      <div class="trajectory-panel">
+        <div class="trajectory-main"><div class="plot-header"><div><span class="plot-kicker">INTERACTIVE PLOT</span><h3 id="plot-title">Waiting for trajectory data</h3></div><div class="plot-tools"><button id="play-trajectory" class="icon-button" type="button" aria-label="Play trajectory">▶</button><button id="reset-plot" class="icon-button" type="button" title="Show full path" aria-label="Show full path">⤢</button></div></div>
+          <div class="canvas-wrap"><canvas id="trajectory-canvas" aria-label="Interactive two-dimensional trajectory plot"></canvas><div id="plot-empty" class="plot-empty"><span class="plot-crosshair">⌖</span><b>No coordinate log loaded</b><span>Load a CSV or JSON file to render the evader, pursuers, and goal.</span><label for="trajectory-file" class="button primary upload-button">Choose trajectory file</label></div></div>
+          <div class="plot-range"><label for="trajectory-progress">Saved-frame playback</label><input id="trajectory-progress" type="range" min="0" max="1000" value="1000" aria-label="Trajectory playback progress"></div>
+          <div class="plot-legend"><span><i class="legend-dot evader-dot"></i>Evader</span><span><i class="legend-dot pursuer-dot"></i>Pursuers</span><span><i class="legend-goal"></i>Goal</span><span id="point-count">0 points</span></div>
+        </div>
+        <aside class="trajectory-aside"><span class="eyebrow">CASE 330 · PAIRED SAMPLE</span><h3>Inspect the saved paths</h3><p>Downrange–cross-range projection in metres, with equal axis scale. Replay uses saved frames; timestamps were not exported. This case differs from the video examples.</p><p>Both displayed domains use Gym physics. Select an environment and a controller to inspect its path.</p><details><summary>Import your own CSV/JSON</summary><p>Required coordinate columns: <code>evader_x, evader_y, p1_x, p1_y, p2_x, p2_y</code>. Optional <code>goal_x, goal_y</code>. JSON accepts a <code>frames</code> or <code>trajectory</code> array with the same fields.</p></details><label for="trajectory-file" class="file-drop"><span class="file-icon">＋</span><b>Choose CSV or JSON</b><small>Processed locally in your browser</small></label><input id="trajectory-file" type="file" accept=".csv,.json,text/csv,application/json" hidden><div id="file-status" class="file-status">No file selected</div><div class="trajectory-caveat"><b>Source and units</b><span>Samples come from the archived paper trajectory exports. Imported files retain their own coordinate units.</span></div><a class="text-link" href="assets/trajectories/manifest.json">Sample provenance manifest ↗</a></aside>
+      </div>
+    </section>
+
+    <section class="material-section" id="models"><div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">FROZEN POLICY PARAMETERS</p><h2>Models behind the controllers</h2></div><p>Download the frozen Pure RL and Residual RL experts and SDRL-NN selectors, with NumPy parameters, original checkpoints, and matching observation normalizers.</p></div>
+      <div class="resource-links"><a class="button primary" href="https://github.com/yang-12345-study/SDRL-1v2-Gymnasium/tree/main/weights">Gym model parameters ↗</a><a class="button quiet" href="https://github.com/yang-12345-study/SDRL-1v2-MuJoCo/tree/main/weights">MuJoCo model parameters ↗</a></div>
+      <div class="table-wrap"><table class="parameter-table"><caption>Training interaction budget · comparison targets in total column</caption><thead><tr><th>Environment</th><th>Pure RL</th><th>Residual RL</th><th>SDRL-NN selector</th><th>SDRL total</th></tr></thead><tbody>
+        <tr><th>Gym 3D</th><td>5,013,504</td><td>34,000,000</td><td>16,015,586</td><td>55,029,090</td></tr>
+        <tr><th>Gym Aero</th><td>8,000,000</td><td>23,000,000</td><td>6,050,703</td><td>37,050,703</td></tr>
+        <tr><th>MuJoCo 3D</th><td>18,022,400</td><td>8,028,160</td><td>7,007,816</td><td>33,058,376</td></tr>
+        <tr><th>MuJoCo Aero</th><td>8,000,000</td><td>23,000,000</td><td>6,050,703</td><td>37,050,703</td></tr>
+      </tbody></table></div>
+      <p class="material-note">Nine selector-baseline clips show selected-case outcomes; those methods’ checkpoints and evaluation entry points are not included in these repositories. The Aero Pure and Residual clips use the published single-policy baselines trained on the development support, separate from the frozen SDRL experts: <a href="https://github.com/yang-12345-study/SDRL-1v2-Gymnasium/tree/main/weights/baselines/aero_pure_24M">Pure, 24,002,560 steps</a> and <a href="https://github.com/yang-12345-study/SDRL-1v2-Gymnasium/tree/main/weights/baselines/aero_residual_24M">Residual, 24,018,944 steps</a>.</p>
+      <p class="material-note">MuJoCo Aero reuses the Gym-trained Aero experts and selector; their parameters are published once in the Gymnasium repository. SDRL totals include both experts and the neural selector. All budget values are environment steps.</p>
+      <div class="resource-links"><a class="text-link" href="https://github.com/yang-12345-study/SDRL-1v2-Gymnasium/blob/main/docs/paper_parameters.md">Gym model settings ↗</a><a class="text-link" href="https://github.com/yang-12345-study/SDRL-1v2-MuJoCo/blob/main/docs/paper_parameters.md">MuJoCo model settings ↗</a></div>
+    </div></section>
+
+    <section class="wrap material-section" id="rules">
+      <div class="section-head"><div><p class="eyebrow">LLM-ASSISTED RULE EXTRACTION</p><h2>Read the rules. Trace their construction.</h2></div><p>SDRL-Rule combines physical feature programs with an expert-selection tree. The repository includes frozen rules and the full extraction process: prompts, conversations, candidates, and selection records. Deployment uses the frozen rule without an online LLM call.</p></div>
+      <div class="resource-links"><a class="button primary" href="https://github.com/yang-12345-study/SDRL-1v2-MuJoCo/tree/main/llm_rules/frozen_rules">Frozen rules ↗</a><a class="button quiet" href="https://github.com/yang-12345-study/SDRL-1v2-MuJoCo/blob/main/llm_rules/extraction_protocol.md">Extraction protocol ↗</a><a class="button quiet" href="https://github.com/yang-12345-study/SDRL-1v2-MuJoCo/tree/main/llm_rules/prompts">Original prompts ↗</a></div>
+      <div class="rule-example"><figure><img src="assets/rules/2d_d8_decision_tree.svg" alt="Frozen planar D8 rule with three tests and four leaves" loading="lazy"><figcaption>MuJoCo planar D8 · frozen rule <code>v2d8_r0_k0</code> · 3 splits, 4 leaves.</figcaption></figure><div class="rule-program"><p class="eyebrow">FOUR-LEAF EXAMPLE</p><h3>Handover through three tests</h3><pre><code>if active_expert &gt;= 0.5:
+    Residual RL
+elif episode_time &lt;= 0.3:
+    Pure RL
+elif ca_m2_10s &lt;= 0.2:
+    Pure RL
+else:
+    Residual RL</code></pre><p><code>episode_time = 0.3</code> corresponds to 45 s. <code>ca_m2_10s</code> predicts the minimum separation over 10 s under the Residual RL candidate command; the threshold is 0.2 m. Requests follow the original dwell constraint and two-switch limit.</p><a class="text-link" href="https://github.com/yang-12345-study/SDRL-1v2-MuJoCo/blob/main/llm_rules/frozen_rules/README.md">Feature definitions and full trees ↗</a></div></div>
+      <div class="selfchecks"><h3>Three offline self-checks</h3><p>Run from the MuJoCo repository root with Python and NumPy installed. The commands below use Bash syntax and replay the supplied fixtures; they do not train a model or run a simulator.</p>
+        <details open><summary>Gym 3D / Aero rules</summary><pre><code>(cd llm_rules/gym_3d_aero &amp;&amp; PYTHONPATH=tools:runtime python tools/verify_release.py)</code></pre></details>
+        <details><summary>MuJoCo V14 3D rule</summary><pre><code>(cd llm_rules/mujoco_v14_3d &amp;&amp; PYTHONPATH=.:oldroot LLM_RULE_OLD_ROOT=oldroot python verify_v14_rule.py)</code></pre></details>
+        <details><summary>MuJoCo planar D8 rule</summary><pre><code>(cd llm_rules/mujoco_v2d8 &amp;&amp; PYTHONPATH=.:old LLM_RULE_OLD_ROOT=old python verify_v2d8_rule.py)</code></pre></details>
+      </div>
+    </section>
+
+    <section class="material-section" id="robot"><div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">PHYSICAL-ROBOT DEPLOYMENT</p><h2>From simulation to mobile robots</h2></div><p>The physical 1v2 task uses three Yahboom mobile robots with the same frozen experts and selectors as the planar simulation. Three physical-robot panels remain. The fourth file was withdrawn because its source does not verify an independent SDRL-Rule trial.</p></div>
+      <div class="table-wrap"><table class="parameter-table"><caption>Hardware and control schedule</caption><tbody>
+        <tr><th>Platform</th><td>3 Yahboom four-wheel omnidirectional Mecanum robots · 1 evader, 2 pursuers</td></tr>
+        <tr><th>Onboard computer</th><td>NVIDIA Jetson Orin Nano · 8 GB</td></tr>
+        <tr><th>Sensors</th><td>Angstrong HP60C depth camera, 2D lidar, IMU and odometry</td></tr>
+        <tr><th>Control interface</th><td>ROS 2 · /cmd_vel · geometry_msgs/Twist</td></tr>
+        <tr><th>Control cycle</th><td>20 Hz · 0.05 s</td></tr>
+        <tr><th>Expert / selector update</th><td>1.25 s / 2.50 s · at most two expert switches per episode</td></tr>
+      </tbody></table></div>
+      <div class="resource-links"><a class="button primary" href="https://github.com/yang-12345-study/SDRL-MuJoCo-RealRobot-Videos/blob/main/docs/robot_implementation.md">Robot implementation ↗</a><a class="text-link" href="#videos">Watch the physical trials ↑</a></div>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brand-mark">S</span><span>SDRL <small>RESEARCH COMPANION</small></span></a><span>1v2 reach–avoid · Code, media, and provenance</span><a href="https://github.com/yang-12345-study">GitHub profile ↗</a></div></footer>
+</body>
+</html>

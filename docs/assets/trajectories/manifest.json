@@ -1,0 +1,44 @@
+{
+  "source": "paper experiment trajectory release, case 330",
+  "note": "Representative trajectories for interactive review; not an aggregate result.",
+  "files": [
+    {
+      "file": "3d_case330.json",
+      "bytes": 62151,
+      "methods": {
+        "SDRL-NN": {
+          "frames": 181,
+          "outcome": "goal"
+        },
+        "SDRL-Rule": {
+          "frames": 182,
+          "outcome": "goal"
+        }
+      },
+      "sha256": "3ff75dc4df136373ac0a3713f7de30f3f8bf1104868353c8e8536d8e882badd8"
+    },
+    {
+      "file": "aero_case330.json",
+      "bytes": 120000,
+      "methods": {
+        "Pure": {
+          "frames": 221,
+          "outcome": "goal"
+        },
+        "Residual": {
+          "frames": 66,
+          "outcome": "failure_type_unavailable"
+        },
+        "SDRL-NN": {
+          "frames": 222,
+          "outcome": "goal"
+        },
+        "SDRL-Rule": {
+          "frames": 223,
+          "outcome": "goal"
+        }
+      },
+      "sha256": "2fe8a6dbfa241af56afc1f5ab6df4bb6a4a99b417d8148655ebe19e8babdc0fe"
+    }
+  ]
+}
