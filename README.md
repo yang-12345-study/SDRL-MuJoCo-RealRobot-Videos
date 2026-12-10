@@ -2,6 +2,8 @@
 
 **[Project website: videos, trajectories, model parameters and LLM rules](https://yang-12345-study.github.io/SDRL-MuJoCo-RealRobot-Videos/)**
 
+**[Watch the videos on the project website](https://yang-12345-study.github.io/SDRL-MuJoCo-RealRobot-Videos/#videos)**
+
 Seven supplementary videos of 1v2 reach-avoid encounters: four in a MuJoCo 2D car simulation and three selected physical-robot recordings. A green evader tries to reach the goal while avoiding two blue pursuers. The MuJoCo 2D setting shows four controllers: the two frozen experts (Pure RL, Residual RL) and the two SDRL selectors that switch between them (SDRL-NN, a neural selector; SDRL-Rule, a frozen extracted rule).
 
 ## What is in this repository
