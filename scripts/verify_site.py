@@ -28,7 +28,12 @@ def main():
         manifest = json.loads((DOCS / 'assets' / filename).read_text(encoding='utf-8'))
         for item in manifest['videos']:
             if 'domain' in item:
-                assert item['actual_backend'] == 'Gym'
+                if item.get('method_id') in {'pure_v14_baseline', 'residual_v14_baseline'}:
+                    assert item['domain'] == '3d' and item['case_id'] == 184
+                    assert item['actual_backend'] == 'MuJoCo V14'
+                    assert 'MuJoCo V14 baseline' in item['method']
+                else:
+                    assert item['actual_backend'] == 'Gym'
             elif item['setting'] == 'Physical robots':
                 assert 'seed' not in item and not item['illustrative_reuse']
                 robot_controllers.append(item['actual_controller'])
@@ -65,13 +70,18 @@ def main():
                 assert all(len(point) == 3 and all(math.isfinite(v) for v in point) for point in series)
             starts.append(method['evader'][0])
         assert all(point == starts[0] for point in starts)
-    assert videos == 31, videos
-    assert collection_counts == {'gym': 24, 'mujoco': 4, 'robot': 3}, collection_counts
+    assert videos == 33, videos
+    assert collection_counts == {'gym': 26, 'mujoco': 4, 'robot': 3}, collection_counts
     assert sorted(robot_controllers) == ['Pure', 'Residual', 'SDRL-NN']
     gym_manifest = json.loads((DOCS / 'assets/video_manifest_gym.json').read_text(encoding='utf-8'))
     labels = {item.get('method_id'): item.get('method') for item in gym_manifest['videos']}
     assert labels['medium_pure'] == 'Pure (24M Medium baseline)'
     assert labels['medium_residual'] == 'Residual (24M Medium baseline)'
+    v14_baselines = [item for item in gym_manifest['videos'] if item['actual_backend'] == 'MuJoCo V14']
+    assert {item['method_id'] for item in v14_baselines} == {'pure_v14_baseline', 'residual_v14_baseline'}
+    kinematic = [item for item in gym_manifest['videos'] if item['domain'] == '3d']
+    assert len({item['initial_state_sha256'] for item in kinematic}) == 1
+    assert 'different physics backends' in html
     assert 'aero_pure_24M' in html and 'aero_residual_24M' in html
     assert 'clip-to-checkpoint mapping has not been established' not in html
     assert not list(DOCS.rglob('*seed04*'))

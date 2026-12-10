@@ -71,7 +71,7 @@
       card.insertAdjacentHTML("beforeend", `<div class="video-info"><div class="video-meta"><span>${item.domainLabel || item.setting || item.collection}</span><span>${item.scenario || "selected case"}</span></div><div class="method-name">${item.method || item.display_label}</div><div class="video-outcome ${outcomeClass}">${outcomeLabel(item.outcome)}</div></div>`);
       const provenance = document.createElement('p');
       provenance.className = 'video-context';
-      provenance.textContent = `${context}. ${speed}× source speed; terminal frames may be held.`;
+      provenance.textContent = `${context}. ${speed}× source speed; terminal frames may be held.${item.actual_backend === 'MuJoCo V14' ? ' Same canonical initial state as the Gym 3D clips; different physics backend.' : ''}`;
       card.querySelector('.video-info').append(provenance);
       videoGrid.append(card);
     });

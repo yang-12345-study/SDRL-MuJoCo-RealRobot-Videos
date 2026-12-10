@@ -50,7 +50,7 @@
     <section class="video-section" id="videos">
       <div class="wrap">
         <div class="section-head"><div><p class="eyebrow">VIDEO LAB · SELECTED CASES</p><h2>Watch the decision unfold</h2></div><div class="video-controls"><label for="video-filter">Collection</label><select id="video-filter"><option value="all">All collections</option><option value="gym">Aircraft comparison</option><option value="mujoco" selected>MuJoCo 2D</option><option value="robot">Physical robot</option></select></div></div>
-        <p class="section-note">Gym aircraft demonstrations use case 184 (kinematic) and case 001 (aerodynamic). Each MuJoCo 2D controller uses case 009; physical-robot seeds are unverified. Clips retain the recorded playback speed and terminal-frame holds.</p>
+        <p class="section-note">Aircraft demonstrations use case 184 (kinematic) and case 001 (aerodynamic). The 3D Pure and Residual single-policy baselines run in MuJoCo V14; the other aircraft clips run in Gym. Their canonical initial states match within each case, but the 3D clips use different physics backends. Each MuJoCo 2D controller uses case 009; physical-robot seeds are unverified. Clips retain the recorded playback speed and terminal-frame holds.</p>
         <div class="video-grid" id="video-grid" aria-live="polite"><div class="loading">Loading video manifest…</div></div>
 </div>
     </section>

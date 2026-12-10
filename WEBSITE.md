@@ -6,7 +6,7 @@ GitHub Pages publishes `main/docs`. Pushing updates rebuilds the site at the sam
 
 ## Content and files
 
-- 31 clips: 24 Gym aircraft demonstrations, 4 MuJoCo 2D demonstrations, and 3 selected physical-robot recordings with unverified seeds.
+- 33 clips: 26 aircraft demonstrations (24 Gym and 2 MuJoCo V14 single-policy baselines), 4 MuJoCo 2D demonstrations, and 3 selected physical-robot recordings with unverified seeds.
 - Case-330 Gym trajectories: SDRL-NN/SDRL-Rule in 3D; four controllers in Aero. Playback uses saved frames.
 - Model parameter links and interaction budgets; frozen LLM rules, original prompts and extraction records.
 - Planar D8 four-leaf tree and three offline self-check commands; robot hardware and control schedules.
@@ -14,7 +14,7 @@ GitHub Pages publishes `main/docs`. Pushing updates rebuilds the site at the sam
 - `docs/assets/`: videos, thumbnails, trajectory logs, D8 tree and manifests.
 - `docs/robot_implementation.md`: physical platform and control interface.
 
-Two archived 3D fixed-expert clips and their case-330 paths were removed from the website because their recorded backend was not Gym. No media was relabelled to change its physics backend. The original aircraft collection remains at https://github.com/yang-12345-study/SDRL-Gym-Comparison-Videos .
+All 26 clips from the original aircraft collection are included. The two 3D Pure and Residual single-policy baselines are labelled MuJoCo V14; the other 24 clips use Gym. The case-184 initial states match, but their physics backends differ. Their case-330 paths remain outside the Gym trajectory inspector. The original aircraft collection remains at https://github.com/yang-12345-study/SDRL-Gym-Comparison-Videos .
 
 The aircraft clips are selected demonstrations, not aggregate success-rate evidence. The nine selector-baseline methods are shown for selected-case outcomes; their checkpoints and evaluation entry points are not included. The Aero Pure and Residual examples map to the published Gym single-policy baselines aero_pure_24M (24,002,560 steps) and aero_residual_24M (24,018,944 steps), distinct from the frozen SDRL experts.
 
