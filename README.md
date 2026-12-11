@@ -86,6 +86,5 @@ The physical platform is three Yahboom robots with four-wheel omnidirectional Me
 - [Project website](https://yang-12345-study.github.io/SDRL-MuJoCo-RealRobot-Videos/)
 - [Website maintenance](WEBSITE.md)
 
-- [Gym comparison videos](https://github.com/yang-12345-study/SDRL-Gym-Comparison-Videos)
 - [MuJoCo project](https://github.com/yang-12345-study/SDRL-1v2-MuJoCo)
 - [Original real-robot collection](https://huggingface.co/datasets/shuod132/SDRL-Pursuit-Evasion-Videos/tree/main/real_robot_videos)
