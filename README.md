@@ -29,8 +29,6 @@ frozen rule are published in [SDRL-1v2-MuJoCo](https://github.com/yang-12345-stu
 | Robots | 3 Yahboom robots with four-wheel omnidirectional Mecanum chassis: 1 evader, 2 pursuers |
 | Sensors | Angstrong HP60C depth camera (640 × 480), 2D lidar, IMU, odometry |
 | Onboard computer | NVIDIA Jetson Orin Nano, 8 GB |
-| Software | ROS 2; commands as `geometry_msgs/Twist` on `/cmd_vel` at 20 Hz |
-| Control period / expert update / selector update | 0.05 s / 1.25 s / 2.50 s, at most two switches per episode |
 | Policy inputs | 29-value shared observation; 41-value expert input with LSTM state; 201-value SDRL-NN input (3 × 67); SDRL-Rule uses the newest 67-value frame |
 | Safety | actuation disabled by default; stop on emergency stop, stale observations, missing targets, sensor or inference failure; shadow mode and restricted-speed checks before task runs |
 
