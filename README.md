@@ -1,6 +1,6 @@
 # SDRL MuJoCo and Real-Robot Videos
 
-**[Project website: videos, trajectories, model parameters and LLM rules](https://yang-12345-study.github.io/SDRL-MuJoCo-RealRobot-Videos/)**
+**[Project website: videos, trajectories, training budgets and LLM rules](https://yang-12345-study.github.io/SDRL-MuJoCo-RealRobot-Videos/)**
 
 **[Watch the videos on the project website](https://yang-12345-study.github.io/SDRL-MuJoCo-RealRobot-Videos/#videos)**
 
@@ -17,10 +17,13 @@ Eight supplementary videos of 1v2 reach-avoid encounters: four in a MuJoCo 2D ca
 | `manifest.json` | Per clip: recorded controller, outcome, initial condition, duration, speed, file size, SHA-256 |
 | `SHA256SUMS` | Checksums of all videos and previews |
 
-The simulation videos use the MuJoCo 2D models; physical-recording labels are described below. Their parameters, training settings and the
-frozen rule are published in [SDRL-1v2-MuJoCo](https://github.com/yang-12345-study/SDRL-1v2-MuJoCo):
-`weights/mujoco_planar_d8/` (experts and SDRL-NN), `llm_rules/frozen_rules/` (SDRL-Rule, tag
-`v2d8_r0_k0`) and `docs/paper_parameters.md` (scene and training settings).
+The [training budget table](https://yang-12345-study.github.io/SDRL-MuJoCo-RealRobot-Videos/#models)
+lists the paper targets for five environments (Appendix Table VII) separately
+from historical checkpoint counts. MuJoCo 2D assigns 4,000,000 steps to each
+expert and 3,000,000 to the selector. Each independent baseline receives
+11,000,000 steps. See the [MuJoCo 2D training code](https://github.com/yang-12345-study/SDRL-1v2-MuJoCo)
+and the [D8 rule](docs/assets/rules/2d_d8_tree.txt). The training repositories
+do not include trained weights.
 
 ## Robot setup at a glance
 

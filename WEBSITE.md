@@ -8,7 +8,7 @@ GitHub Pages publishes `main/docs`. Pushing updates rebuilds the site at the sam
 
 - 34 clips: 26 aircraft demonstrations (24 Gym and 2 MuJoCo V14 single-policy baselines), 4 MuJoCo 2D demonstrations, and 4 selected physical-robot recordings with unverified seeds.
 - Case-330 Gym trajectories: SDRL-NN/SDRL-Rule in 3D; four controllers in Aero. Playback uses saved frames.
-- Model parameter links and interaction budgets; frozen LLM rules, original prompts and extraction records.
+- Paper training budgets, configuration links and historical checkpoint counts, frozen LLM rules, original prompts and extraction records.
 - Planar D8 four-leaf tree and three offline self-check commands; robot hardware and control schedules.
 - `docs/index.html`, `docs/site.css`, `docs/site.js`: page, styles and interactive controls.
 - `docs/assets/`: videos, thumbnails, trajectory logs, D8 tree and manifests.

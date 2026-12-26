@@ -88,6 +88,14 @@ def main():
     assert {item['method_id'] for item in v14_baselines} == {'pure_v14_baseline', 'residual_v14_baseline'}
     kinematic = [item for item in gym_manifest['videos'] if item['domain'] == '3d']
     assert len({item['initial_state_sha256'] for item in kinematic}) == 1
+    budgets = html.split('id="paper-budgets">', 1)[1].split('</table>', 1)[0]
+    rows = re.findall(r'<tr><th>([^<]+)</th>((?:<td>[0-9,]+</td>)+)</tr>', budgets)
+    expected = [('Gym 3D', 34, 16, 84), ('Gym Aero', 23, 6, 52),
+                ('MuJoCo 2D', 4, 3, 11), ('MuJoCo 3D', 18, 7, 43), ('MuJoCo Aero', 32, 8, 72)]
+    assert len(rows) == len(expected)
+    for (label, cells), (name, expert, selector, total) in zip(rows, expected):
+        values = [int(x.replace(',', '')) for x in re.findall(r'<td>([^<]+)</td>', cells)]
+        assert label == name and values == [x * 1_000_000 for x in (expert, expert, selector, total, total)]
     assert 'aero_pure_24M' in html and 'aero_residual_24M' in html
     assert 'clip-to-checkpoint mapping has not been established' not in html
     assert not list(DOCS.rglob('*seed04*'))

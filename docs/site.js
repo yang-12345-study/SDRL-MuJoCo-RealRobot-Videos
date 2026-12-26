@@ -57,11 +57,9 @@
       });
       const outcomeClass = ['goal', 'success'].includes(item.outcome) ? "reached" : "failure";
       const speed = item.speed_relative_to_simulation || item.speed_relative_to_recording;
-      const baselineContext = item.method_id === "medium_pure"
-        ? `Case ${item.case_id} · Gym Aero · Train-set single-policy baseline · 24,002,560 interaction steps`
-        : item.method_id === "medium_residual"
-          ? `Case ${item.case_id} · Gym Aero · Train-set single-policy baseline · 24,018,944 interaction steps`
-          : null;
+      const baselineContext = ['medium_pure', 'medium_residual'].includes(item.method_id)
+        ? `Case ${item.case_id} · Gym Aero · Historical baseline · Exact checkpoint unverified`
+        : null;
       const context = item.collection === "gym"
         ? (baselineContext || `Case ${item.case_id} · backend: ${item.actual_backend}`)
         : item.collection === "robot"
