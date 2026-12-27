@@ -1,9 +1,7 @@
 # Robot implementation
 
 Physical 1v2 deployment interface described in this deployment specification. This specification does not establish the controller identity or seed of any recording. No independently verified physical SDRL-Rule recording is included in this release.
-The controllers on the robots are the MuJoCo 2D experts and selectors whose parameters are published in
-the [MuJoCo repository](https://github.com/yang-12345-study/SDRL-1v2-MuJoCo) under
-`weights/mujoco_planar_d8/` and `llm_rules/frozen_rules/`.
+The deployment uses the MuJoCo 2D experts and selectors. The [planar selection rule](assets/rules/2d_d8_tree.txt) is included here. The training code is provided separately.
 
 ## Platform and sim-to-real interface
 

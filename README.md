@@ -1,8 +1,6 @@
 # SDRL MuJoCo and Real-Robot Videos
 
-**[Project website: videos, trajectories, training budgets and LLM rules](https://yang-12345-study.github.io/SDRL-MuJoCo-RealRobot-Videos/)**
-
-**[Watch the videos on the project website](https://yang-12345-study.github.io/SDRL-MuJoCo-RealRobot-Videos/#videos)**
+For local playback and interactive trajectories, see the [offline viewing instructions](WEBSITE.md).
 
 Eight supplementary videos of 1v2 reach-avoid encounters: four in a MuJoCo 2D car simulation and four selected physical-robot recordings. A green evader tries to reach the goal while avoiding two blue pursuers. The MuJoCo 2D setting shows four controllers: the two frozen experts (Pure RL, Residual RL) and the two SDRL selectors that switch between them (SDRL-NN, a neural selector; SDRL-Rule, a frozen extracted rule).
 
@@ -17,12 +15,11 @@ Eight supplementary videos of 1v2 reach-avoid encounters: four in a MuJoCo 2D ca
 | `manifest.json` | Per clip: recorded controller, outcome, initial condition, duration, speed, file size, SHA-256 |
 | `SHA256SUMS` | Checksums of all videos and previews |
 
-The [training budget table](https://yang-12345-study.github.io/SDRL-MuJoCo-RealRobot-Videos/#models)
+The training budget table in the [local viewer](docs/index.html#models)
 lists the paper targets for five environments (Appendix Table VII) separately
 from historical checkpoint counts. MuJoCo 2D assigns 4,000,000 steps to each
 expert and 3,000,000 to the selector. Each independent baseline receives
-11,000,000 steps. See the [MuJoCo 2D training code](https://github.com/yang-12345-study/SDRL-1v2-MuJoCo)
-and the [D8 rule](docs/assets/rules/2d_d8_tree.txt). The training repositories
+11,000,000 steps. See the [D8 rule](docs/assets/rules/2d_d8_tree.txt). The training repositories
 do not include trained weights.
 
 ## Robot setup at a glance
@@ -75,16 +72,8 @@ These are selected recordings, not a verified same-seed paired experiment. The S
 
 `manifest.json` records the recorded controller, outcome, initial condition where available, duration, speed, file size and SHA-256 hash of every clip. `SHA256SUMS` lists checksums for all videos and previews. `previews/` contains thumbnails.
 
-This repository contains demonstrations and their metadata; the linked code repositories provide training code, model parameters and frozen rules. The clips are selected single trials. The reported performance is documented in the paper.
+This repository contains demonstrations and their metadata; training code is supplied separately. The clips are selected single trials. The reported performance is documented in the paper.
 
 ## Physical platform
 
 The physical platform is three Yahboom robots with four-wheel omnidirectional Mecanum chassis, one evader and two pursuers, each with an NVIDIA Jetson Orin Nano and ROS 2 body-velocity commands at 20 Hz, running the same controllers as in simulation. Sensors, observation construction, ROS interfaces, decision schedules and command gating are described in [docs/robot_implementation.md](docs/robot_implementation.md). The four robot panels are selected recordings; the outcome of one initial condition is not evidence about any method's overall rate.
-
-## Related material
-
-- [Project website](https://yang-12345-study.github.io/SDRL-MuJoCo-RealRobot-Videos/)
-- [Website maintenance](WEBSITE.md)
-
-- [MuJoCo project](https://github.com/yang-12345-study/SDRL-1v2-MuJoCo)
-- [Original real-robot collection](https://huggingface.co/datasets/shuod132/SDRL-Pursuit-Evasion-Videos/tree/main/real_robot_videos)
